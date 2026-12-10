@@ -40,7 +40,6 @@ export const QUESTIONS = [
       "Um painel que mostra a saúde dos serviços da AWS",
     ],
     answer: 1,
-    hint: "Ele resolve o famoso “no meu computador funciona”.",
     explanation:
       "O Cloud9 entrega editor de código, depurador e terminal prontos no navegador, iguais para todo o time.",
   },
@@ -56,7 +55,6 @@ export const QUESTIONS = [
       "Enviar notificações por SMS",
     ],
     answer: 0,
-    hint: "Na analogia, ele é a esteira de controle de qualidade e embalagem da fábrica.",
     explanation:
       "O CodeBuild é a Integração Contínua (CI) da AWS: compila, testa e empacota o sistema, sem servidor para gerenciar.",
   },
@@ -68,7 +66,6 @@ export const QUESTIONS = [
       "No CloudFormation, a infraestrutura é descrita em um arquivo chamado template. Em quais formatos ele é escrito?",
     options: ["HTML ou CSS", "Word ou PDF", "YAML ou JSON", "MP3 ou MP4"],
     answer: 2,
-    hint: "É Infraestrutura como Código: um arquivo de texto que a AWS lê para criar os recursos.",
     explanation:
       "O template em YAML ou JSON descreve os recursos, e o CloudFormation cria a stack com todos eles.",
   },
@@ -84,7 +81,6 @@ export const QUESTIONS = [
       "Um assistente guiado para implantar soluções específicas na AWS",
     ],
     answer: 3,
-    hint: "Parece um formulário com etapas, mas também recomenda recursos e estima custos.",
     explanation:
       "O Launch Wizard orienta o dimensionamento, a configuração e a implantação de soluções como o Microsoft SQL Server.",
   },
@@ -96,7 +92,6 @@ export const QUESTIONS = [
       "Qual serviço funciona como a “porta de entrada” entre os clientes (sites e aplicativos) e os serviços de backend?",
     options: ["Amazon SES", "Amazon API Gateway", "AWS Compute Optimizer", "AWS Cloud9"],
     answer: 1,
-    hint: "Ele permite criar, publicar, proteger e monitorar APIs.",
     explanation:
       "O API Gateway recebe a requisição do cliente e a encaminha para o backend, por exemplo uma função AWS Lambda.",
   },
@@ -108,7 +103,6 @@ export const QUESTIONS = [
       "O Amazon EventBridge permite a comunicação entre aplicações e serviços por meio de quê?",
     options: ["Templates em YAML", "Máquinas virtuais", "Eventos", "Planilhas"],
     answer: 2,
-    hint: "Ele recebe, analisa com base em regras e encaminha automaticamente.",
     explanation:
       "O EventBridge é uma central de eventos: recebe o que aconteceu e aciona os serviços responsáveis.",
   },
@@ -124,7 +118,6 @@ export const QUESTIONS = [
       "Vira um template do CloudFormation",
     ],
     answer: 0,
-    hint: "Produtor e consumidor não precisam estar disponíveis ao mesmo tempo.",
     explanation:
       "O SQS é um serviço de filas: a mensagem fica armazenada, e a comunicação é assíncrona e desacoplada.",
   },
@@ -136,7 +129,6 @@ export const QUESTIONS = [
       "Qual tipo de fila do SQS garante que as mensagens saiam na mesma ordem em que entraram?",
     options: ["Standard", "Express", "Pub/Sub", "FIFO"],
     answer: 3,
-    hint: "O nome vem de “First In, First Out”.",
     explanation:
       "Na fila FIFO, a primeira mensagem a entrar é a primeira a sair. A Standard não garante a ordem.",
   },
@@ -152,7 +144,6 @@ export const QUESTIONS = [
       "Porque ele só funciona pelo navegador",
     ],
     answer: 1,
-    hint: "É o modelo Pub/Sub: um publica, vários assinantes recebem.",
     explanation:
       "No SNS, o publicador envia a mensagem a um tópico e todos os assinantes recebem ao mesmo tempo.",
   },
@@ -164,7 +155,6 @@ export const QUESTIONS = [
       "Qual serviço coordena vários serviços da AWS em um fluxo de trabalho, como no exemplo do pedido de pizza por aplicativo?",
     options: ["AWS Step Functions", "Amazon SES", "AWS Launch Wizard", "AWS Health Dashboard"],
     answer: 0,
-    hint: "Na apresentação, ele é o “cérebro do fluxo”, o orquestrador.",
     explanation:
       "O Step Functions orquestra o processo como uma máquina de estados: cada etapa só começa quando a anterior termina.",
   },
@@ -176,7 +166,6 @@ export const QUESTIONS = [
       "Uma loja virtual precisa enviar o e-mail de confirmação do pedido e o código de recuperação de senha. Qual serviço faz isso?",
     options: ["Amazon SQS", "AWS CodeBuild", "Amazon SES", "Amazon Personalize"],
     answer: 2,
-    hint: "A sigla significa Simple Email Service.",
     explanation:
       "O SES é o serviço de e-mail em nuvem da AWS: envia e recebe e-mails em grande volume e com baixo custo.",
   },
@@ -188,7 +177,6 @@ export const QUESTIONS = [
       "“Recomendados pra você” e “quem viu este também viu” são exemplos de uso de qual serviço?",
     options: ["Amazon EventBridge", "Amazon Personalize", "AWS CloudFormation", "Amazon SNS"],
     answer: 1,
-    hint: "Ele usa machine learning sobre os dados dos usuários.",
     explanation:
       "O Personalize gera recomendações personalizadas de acordo com o histórico de cada pessoa.",
   },
@@ -204,7 +192,6 @@ export const QUESTIONS = [
       "O estado dos serviços da AWS e os eventos que podem afetar os seus recursos",
     ],
     answer: 3,
-    hint: "É o “painel de saúde” da AWS e da sua conta.",
     explanation:
       "Ele avisa sobre falhas, manutenções programadas e mudanças importantes, e é gratuito em toda conta AWS.",
   },
@@ -220,7 +207,6 @@ export const QUESTIONS = [
       "Cria a infraestrutura a partir de um template",
     ],
     answer: 0,
-    hint: "A palavra-chave é rightsizing: nem grande demais, nem pequeno demais.",
     explanation:
       "Ele usa machine learning sobre o histórico de uso para ajustar o recurso “sob medida” e evitar pagar a mais.",
   },
@@ -237,7 +223,6 @@ export const QUESTIONS = [
       "Personalização da experiência",
     ],
     answer: 2,
-    hint: "É a etapa do Health Dashboard e do Compute Optimizer.",
     explanation:
       "O monitoramento não fica no fim da fila: Health Dashboard e Compute Optimizer rodam em paralelo com todas as etapas.",
   },

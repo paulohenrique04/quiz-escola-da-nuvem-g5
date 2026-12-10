@@ -14,14 +14,22 @@ export const initialState = {
   phase: "choosing", // choosing | locked | revealed
   results: [], // true/false para cada pergunta já respondida
   score: 0,
-  lifelines: { fifty: true, hint: true, classHelp: true },
+  lifelines: { fifty: true, vote: true, classHelp: true },
   removed: [], // alternativas eliminadas na pergunta atual
-  hintVisible: false,
+  votes: null, // votos da turma na pergunta atual (um número por alternativa) ou null se não houve votação
+  voteOpen: false,
   classHelpOpen: false,
 };
 
 function questionState() {
-  return { selected: null, phase: "choosing", removed: [], hintVisible: false, classHelpOpen: false };
+  return {
+    selected: null,
+    phase: "choosing",
+    removed: [],
+    votes: null,
+    voteOpen: false,
+    classHelpOpen: false,
+  };
 }
 
 export function reducer(state, action) {
@@ -35,7 +43,7 @@ export function reducer(state, action) {
 
     case "confirm":
       if (state.phase !== "choosing" || state.selected === null) return state;
-      return { ...state, phase: "locked", classHelpOpen: false };
+      return { ...state, phase: "locked", classHelpOpen: false, voteOpen: false };
 
     case "reveal": {
       if (state.phase !== "locked") return state;
@@ -67,9 +75,33 @@ export function reducer(state, action) {
         selected: action.remove.includes(state.selected) ? null : state.selected,
       };
 
-    case "useHint":
-      if (state.phase !== "choosing" || !state.lifelines.hint) return state;
-      return { ...state, lifelines: { ...state.lifelines, hint: false }, hintVisible: true };
+    case "openVote":
+      if (state.phase !== "choosing") return state;
+      // Na mesma pergunta, a votação já usada pode ser reaberta (fechou sem querer, chegou voto atrasado)
+      if (state.votes !== null) return { ...state, voteOpen: true };
+      if (!state.lifelines.vote) return state;
+      return {
+        ...state,
+        lifelines: { ...state.lifelines, vote: false },
+        votes: QUESTIONS[state.index].options.map(() => 0),
+        voteOpen: true,
+      };
+
+    case "vote": {
+      // delta é +1 ou -1; alternativa eliminada não recebe voto e a contagem não fica negativa
+      if (!state.voteOpen || state.removed.includes(action.option)) return state;
+      const votes = state.votes.map((count, option) =>
+        option === action.option ? Math.max(0, count + action.delta) : count,
+      );
+      return { ...state, votes };
+    }
+
+    case "resetVotes":
+      if (!state.voteOpen) return state;
+      return { ...state, votes: state.votes.map(() => 0) };
+
+    case "closeVote":
+      return { ...state, voteOpen: false };
 
     case "openClassHelp":
       if (state.phase !== "choosing" || !state.lifelines.classHelp) return state;

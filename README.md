@@ -11,7 +11,11 @@ de servidor nem de internet. Aperte `F11` para tela cheia.
 ## Como jogar
 
 - `A`, `B`, `C`, `D` (ou `1` a `4`) escolhem a alternativa; `Enter` confirma e avança.
-- Três ajudas, uma vez cada: **Eliminar duas**, **Dica** e **Ajuda da turma** (cronômetro de 20 s).
+- Três ajudas, uma vez cada: **Eliminar duas**, **Votação da turma** e **Ajuda da turma**
+  (cronômetro de 20 s para a sala debater).
+- **Votação da turma**: a turma vota pelo chat, falando ou levantando a mão, e quem apresenta
+  registra cada voto com `A`, `B`, `C`, `D` (`Shift` + letra tira um voto). O placar aparece ao
+  vivo; `Enter` encerra e a porcentagem fica em cada alternativa. Na mesma pergunta dá para reabrir.
 - **Modo turma**: errar não encerra o jogo. **Modo desafio**: errou, acabou.
 - Cada pergunta vale mais que a anterior; acertando as 15, a soma dá 1 milhão de pontos.
 
@@ -24,7 +28,7 @@ npm run dev
 
 O endereço aparece no terminal (normalmente http://localhost:5173).
 
-- As perguntas, as dicas e os pontos ficam em `src/data/questions.js`.
+- As perguntas, as explicações e os pontos ficam em `src/data/questions.js`.
 - A lógica do jogo fica em `src/game/reducer.js`; as telas, em `src/components/`.
 
 Para gerar de novo o arquivo único depois de alterar algo:

@@ -63,7 +63,7 @@ export default function StartScreen({ onStart }) {
 
       <ul className="start-rules">
         <li>
-          <b>3 ajudas</b>, uma vez cada: eliminar duas, dica e ajuda da turma
+          <b>3 ajudas</b>, uma vez cada: eliminar duas, votação da turma e ajuda da turma
         </li>
         <li>
           Teclado: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> escolhem, <kbd>Enter</kbd>{" "}

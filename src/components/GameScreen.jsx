@@ -5,18 +5,24 @@ import { formatPoints } from "../lib/format.js";
 import { play } from "../lib/sound.js";
 import Ladder from "./Ladder.jsx";
 import ClassHelp from "./ClassHelp.jsx";
+import ClassVote from "./ClassVote.jsx";
 
 const LETTERS = ["A", "B", "C", "D"];
 const REVEAL_DELAY_MS = 1600; // suspense entre confirmar e mostrar o resultado
 
 export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
-  const { index, selected, phase, removed, lifelines, hintVisible, classHelpOpen, results } = state;
+  const { index, selected, phase, removed, lifelines, votes, voteOpen, classHelpOpen, results } = state;
   const question = QUESTIONS[index];
   const stage = STAGES[question.stage];
   const isRevealed = phase === "revealed";
   const wasCorrect = isRevealed && results[index];
   const isLast = index === QUESTIONS.length - 1;
   const endsNow = isLast || (state.mode === "challenge" && isRevealed && !wasCorrect);
+
+  // Resultado da votação da turma, mostrado nas alternativas depois que a votação fecha
+  const totalVotes = votes ? votes.reduce((sum, count) => sum + count, 0) : 0;
+  const topVotes = votes ? Math.max(...votes) : 0;
+  const votePercent = (option) => Math.round((votes[option] / totalVotes) * 100);
 
   const select = (option) => {
     if (phase !== "choosing" || removed.includes(option)) return;
@@ -42,7 +48,7 @@ export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
   // Atalhos de teclado: A-D ou 1-4 escolhem, Enter confirma e avança
   useEffect(() => {
     const onKey = (event) => {
-      if (classHelpOpen) return;
+      if (classHelpOpen || voteOpen) return;
       const key = event.key.toLowerCase();
       const byLetter = ["a", "b", "c", "d"].indexOf(key);
       const byNumber = ["1", "2", "3", "4"].indexOf(key);
@@ -117,6 +123,15 @@ export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
             >
               <span className="option-letter">{LETTERS[option]}</span>
               <span className="option-text">{text}</span>
+              {totalVotes > 0 && (
+                <span
+                  className={`option-votes ${votes[option] === topVotes ? "is-leading" : ""}`}
+                  title={`${votes[option]} de ${totalVotes} votos da turma`}
+                >
+                  <strong>{votePercent(option)}%</strong>
+                  <small>da turma</small>
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -158,10 +173,10 @@ export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
                 <button
                   type="button"
                   className="btn btn-lifeline"
-                  disabled={!lifelines.hint || phase !== "choosing"}
-                  onClick={() => dispatch({ type: "useHint" })}
+                  disabled={(!lifelines.vote && votes === null) || phase !== "choosing"}
+                  onClick={() => dispatch({ type: "openVote" })}
                 >
-                  Dica
+                  {votes !== null ? "Reabrir votação" : "Votação da turma"}
                 </button>
                 <button
                   type="button"
@@ -171,11 +186,6 @@ export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
                 >
                   Ajuda da turma
                 </button>
-                {hintVisible && (
-                  <p className="hint" aria-live="polite">
-                    <b>Dica:</b> {question.hint}
-                  </p>
-                )}
               </div>
               <button
                 type="button"
@@ -193,6 +203,9 @@ export default function GameScreen({ state, dispatch, muted, onToggleMuted }) {
       <Ladder index={index} results={results} />
 
       {classHelpOpen && <ClassHelp onClose={() => dispatch({ type: "closeClassHelp" })} />}
+      {voteOpen && (
+        <ClassVote question={question} votes={votes} removed={removed} dispatch={dispatch} />
+      )}
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { play } from "../lib/sound.js";
 
 const SECONDS = 20;
 
-// Ajuda da turma: um cronômetro para a sala opinar em voz alta ou levantando a mão
+// Ajuda da turma: um cronômetro para a sala debater a resposta em voz alta
 export default function ClassHelp({ onClose }) {
   const [left, setLeft] = useState(SECONDS);
 
@@ -32,9 +32,9 @@ export default function ClassHelp({ onClose }) {
     <div className="overlay" role="dialog" aria-modal="true" aria-label="Ajuda da turma">
       <div className="overlay-card">
         <p className="eyebrow">Ajuda da turma</p>
-        <h2>{left > 0 ? "Turma, qual é a resposta?" : "Tempo esgotado!"}</h2>
+        <h2>{left > 0 ? "Turma, o que vocês acham?" : "Tempo esgotado!"}</h2>
         <p className="overlay-text">
-          {left > 0 ? "Levantem a mão ou falem a letra: A, B, C ou D." : "Hora de decidir."}
+          {left > 0 ? "Tempo livre para debater a resposta em voz alta." : "Hora de decidir."}
         </p>
         <div className={`countdown ${left <= 5 ? "is-ending" : ""}`} aria-live="off">
           {left}
